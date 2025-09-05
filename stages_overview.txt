@@ -1,0 +1,32 @@
+## Project Status Overview: All major issues resolved.
+
+This document summarizes the project's current status. All initial implementation stages are complete and the codebase has been significantly refactored for robustness and portability.
+
+### Completed Stages & Fixes
+
+- **1. Project Setup:** Complete.
+- **2. Data Preparation:** Complete.
+    - **FIXED:** The script was refactored to use a scikit-learn pipeline, which now handles all preprocessing (scaling, one-hot encoding). This pipeline is saved to `models/preprocessor.pkl`.
+- **3. CLV Analysis:** Complete (logic is now primarily in the Streamlit App).
+- **4. Model Training:** Complete.
+    - **FIXED:** The script now correctly uses the combined train + validation sets for final model training.
+    - **FIXED:** The script now saves performance metrics to `reports/model_performance_metrics.csv`.
+    - **FIXED:** The script now correctly handles the 'Churn' target variable encoding.
+- **5. Interpretability:** Complete (logic is now primarily in the Streamlit App).
+- **6. Streamlit App (`app.py`):** Complete and functional.
+    - **FIXED:** All hardcoded absolute paths have been replaced with relative paths.
+    - **FIXED:** The app now loads performance metrics dynamically from the CSV file.
+    - **FIXED:** The redundant, hardcoded preprocessing logic has been removed. The app now loads and uses the `preprocessor.pkl` file, ensuring consistency with the training pipeline.
+- **7. Initial Documentation:**
+    - **FIXED:** The `AI_USAGE.md` file has been created with a template.
+
+### Pending Final Stages
+
+The codebase is now technically complete. The only remaining tasks are related to project delivery:
+
+- **Deployment:** Deploy the Streamlit app to a cloud service (e.g., Streamlit Community Cloud).
+- **Final Documentation:**
+    - Update `README.md` with the public URL of the deployed app.
+    - Update `README.md` with the link to the video demo.
+    - Review and edit `AI_USAGE.md` to reflect the actual development process.
+- **Video Demo:** Record the 2-3 minute video demonstrating the project.

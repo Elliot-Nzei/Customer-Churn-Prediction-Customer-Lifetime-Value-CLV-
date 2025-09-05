@@ -1,0 +1,42 @@
+Project Stages
+
+1.  **Project Setup:**
+    *   Create the directory structure as suggested in the project description.
+    *   Create `requirements.txt`.
+    *   download the data.
+
+2.  **Data Preparation (`data_prep.py`):**
+    *   Load the raw data.
+    *   Handle missing values in `TotalCharges`.
+    *   Engineer the specified features: `tenure_bucket`, `services_count`, `monthly_to_total_ratio`, and flags.
+    *   Encode categorical variables.
+    *   Split the data into 60/20/20 train/validation/test sets with stratification.
+    *   Save the processed data splits to `data/processed/`.
+
+3.  **CLV Analysis (`clv_analysis.py`):**
+    *   Calculate CLV for each customer.
+    *   Segment customers into quartiles.
+    *   Analyze and visualize the churn rate by CLV quartile.
+    *   Formulate business insights.
+
+4.  **Model Training (`train_models.py`):**
+    *   Train three models: Logistic Regression, Random Forest, and XGBoost.
+    *   Perform light hyperparameter tuning.
+    *   Evaluate models on the test set using Precision, Recall, F1, and AUC-ROC.
+    *   Save the trained models and preprocessors to the `models/` directory.
+
+5.  **Interpretability (`interpretability.py`):**
+    *   Implement SHAP for tree-based models (Random Forest, XGBoost).
+    *   Implement coefficient-based feature importance for Logistic Regression.
+
+6.  **Streamlit App (`app.py`):**
+    *   Create a single-page Streamlit app with tabs for "Predict", "Model Performance", and "CLV Overview".
+    *   Implement the prediction tab with input forms and output for churn probability, SHAP explanation, and CLV.
+    *   Implement the model performance tab with metrics, ROC curves, and confusion matrices.
+    *   Implement the CLV overview tab with visualizations and insights.
+    *   Optimize the app for performance using Streamlit caching.
+
+7.  **Deployment and Documentation:**
+    *   Deploy the Streamlit app to Streamlit Community Cloud.
+    *   Create `README.md`, `AI_USAGE.md`.
+    *   Record a short video demo.
